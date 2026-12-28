@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    match /listings/{listingId} {
+      // Public visitors can read only approved listings.
+      allow read: if resource.data.status == "approved"
+                  || (signedIn() && resource.data.ownerId == request.auth.uid);
+      // Signed-in users can create only their own pending listing.
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == "pending_review"
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 2000;
+      // Users cannot approve their own listings or change ownership.
+      allow update, delete: if false;
+    }
+    match /users/{userId} {
+      allow read, create, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+  }
+}

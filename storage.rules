@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Storage uploads are not enabled in this starter.
+    // Add a carefully validated upload path and size/type limits before enabling.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
