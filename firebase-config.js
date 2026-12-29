@@ -1,11 +1,21 @@
-// 1. Create a Firebase project at https://console.firebase.google.com
-// 2. Register a Web App and copy its configuration into the object below.
-// 3. Never paste service-account private keys or admin SDK secrets here.
-export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAbC3kaPnMISyqW7lEFOTIgaUDXErqsypI",
+  authDomain: "eswatrade.firebaseapp.com",
+  projectId: "eswatrade",
+  storageBucket: "eswatrade.firebasestorage.app",
+  messagingSenderId: "386711843529",
+  appId: "1:386711843529:web:f2a3fe4023306ca5729318",
+  measurementId: "G-9SW94ETDX7"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
