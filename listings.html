@@ -1,7 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1F4FA3"><title>Explore | EswaTrade</title><link rel="stylesheet" href="styles.css"></head>
-<body><header class="topbar"><a class="brand" href="index.html">ESWA<span>TRADE</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="signin.html">Sign in</a></nav></header>
-<main class="wrap page"><p class="eyebrow blue">ESWATINI MARKETPLACE</p><h1 class="page-title">Explore listings</h1><p class="muted">Discover products, opportunities, services and organisations.</p>
-<form id="listing-search" class="filterbar"><input id="query" placeholder="Search listings…"><select id="category"><option value="">All categories</option><option>Products</option><option>Jobs</option><option>Careers</option><option>Services</option><option>Events</option><option>Businesses</option><option>Schools</option><option>Organisations</option></select><select id="town"><option value="">All towns</option><option>Mbabane</option><option>Manzini</option><option>Matsapha</option><option>Ezulwini</option><option>Lobamba</option><option>Siteki</option><option>Big Bend</option><option>Nhlangano</option><option>Hlatikulu</option><option>Pigg's Peak</option><option>Malkerns</option></select><button>Search</button></form>
-<div class="section-head"><h2>Available listings</h2><a href="signin.html">+ Post listing</a></div><div id="all-listings" class="listing-grid"><p class="muted">Loading listings…</p></div></main>
-<footer><a class="brand" href="index.html">ESWA<span>TRADE</span></a><p>Connecting emaSwati. Empowering opportunities.</p></footer><script type="module" src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>Browse listings | EswaTrade</title>
+  <meta name="description" content="Search and filter items for sale across Eswatini by category, town, condition and price.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="brand" href="index.html" aria-label="EswaTrade home">Eswa<span>Trade</span></a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="listings.html" aria-current="page">Browse</a><a href="safety.html">Safety tips</a><a href="profile.html">Account</a>
+      <a class="button small" href="profile.html#sell">Sell an item</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Open menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="index.html">Home</a><a href="listings.html">Browse listings</a><a href="profile.html#sell">Sell an item</a><a href="profile.html">My account</a><a href="safety.html">Safety tips</a><a href="signin.html">Sign in</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main class="wrap page">
+  <h1 class="page-title">Browse</h1>
+  <p class="lead">Find what you need from sellers near you.</p>
+  <form id="listing-search" class="filter-card" role="search">
+    <label class="sr-only" for="query">Search items</label>
+    <input id="query" type="search" placeholder="Search items..." autocomplete="off" enterkeyhint="search">
+    <label class="sr-only" for="category">Category</label>
+    <select id="category" data-options="categories"><option value="">All categories</option></select>
+    <label class="sr-only" for="town">Town</label>
+    <select id="town" data-options="towns"><option value="">All towns</option></select>
+    <label class="sr-only" for="condition">Condition</label>
+    <select id="condition" data-options="conditions"><option value="">Any condition</option></select>
+    <label class="sr-only" for="sort">Sort by</label>
+    <select id="sort"><option value="newest">Newest first</option><option value="price">Lowest price</option></select>
+  </form>
+  <p id="result-count" class="result-count" aria-live="polite"></p>
+  <div id="all-listings" class="listing-grid"><p class="muted">Loading listings...</p></div>
+</main>
+
+<nav class="bottom-nav" aria-label="Primary">
+  <a href="index.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="listings.html" aria-current="page"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Browse</a>
+  <a class="sell" href="profile.html#sell"><span class="fab"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Sell</a>
+  <a href="safety.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v4M12 16h.01"/></svg>Safety</a>
+  <a href="profile.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

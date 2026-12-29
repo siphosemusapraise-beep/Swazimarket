@@ -1,12 +1,6 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+// Public Firebase web configuration. This is safe to ship to the browser;
+// access is controlled by firestore.rules, not by hiding these values.
+export const firebaseConfig = {
   apiKey: "AIzaSyAbC3kaPnMISyqW7lEFOTIgaUDXErqsypI",
   authDomain: "eswatrade.firebaseapp.com",
   projectId: "eswatrade",
@@ -15,7 +9,3 @@ const firebaseConfig = {
   appId: "1:386711843529:web:f2a3fe4023306ca5729318",
   measurementId: "G-9SW94ETDX7"
 };
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);

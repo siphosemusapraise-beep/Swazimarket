@@ -1,21 +1,92 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#1F4FA3">
-  <title>EswaTrade | Eswatini Marketplace</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>EswaTrade | Buy and sell across Eswatini</title>
+  <meta name="description" content="Buy and sell phones, vehicles, furniture, fashion and more from local sellers across Eswatini. Chat the seller on WhatsApp and pay when you see it.">
+  <link rel="preload" as="image" href="images/hero-market.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="index.html">ESWA<span>TRADE</span></a><nav><a href="listings.html">Explore</a><a href="signin.html">Sign in</a><a class="nav-cta" href="signin.html">Post a listing</a></nav></header>
-<section class="hero"><div class="wrap"><p class="eyebrow">THE KINGDOM'S MARKETPLACE</p><h1>Discover. Connect.<br><em>Trade.</em></h1><p>Find products, jobs, events, services and businesses across Eswatini.</p><form id="home-search" class="searchbar"><input id="home-query" placeholder="What are you looking for?" aria-label="Search"><button>Search</button></form></div></section>
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="brand" href="index.html" aria-label="EswaTrade home">Eswa<span>Trade</span></a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a><a href="listings.html">Browse</a><a href="safety.html">Safety tips</a><a href="profile.html">Account</a>
+      <a class="button small" href="profile.html#sell">Sell an item</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Open menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="index.html">Home</a><a href="listings.html">Browse listings</a><a href="profile.html#sell">Sell an item</a><a href="profile.html">My account</a><a href="safety.html">Safety tips</a><a href="signin.html">Sign in</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-bg" src="images/hero-market.webp" alt="" width="1200" height="675" fetchpriority="high">
+  <div class="wrap hero-inner">
+    <h1 id="hero-title">The market of <span>Eswatini</span>, in your pocket.</h1>
+    <p>Thousands of items from local sellers. Chat the seller, agree a price, pay when you see it.</p>
+    <form class="pill-search" action="listings.html" method="get" role="search">
+      <label for="home-query" class="sr-only">Search for anything</label>
+      <input id="home-query" name="search" type="search" placeholder="Search for anything..." autocomplete="off" enterkeyhint="search">
+      <button class="button" type="submit">Search</button>
+    </form>
+    <nav class="chips" aria-label="Popular categories">
+      <a class="chip" href="listings.html?category=Phones%20%26%20Electronics">Phones &amp; electronics</a>
+      <a class="chip" href="listings.html?category=Vehicles">Vehicles</a>
+      <a class="chip" href="listings.html?category=Furniture">Furniture</a>
+      <a class="chip" href="listings.html?category=Fashion">Fashion</a>
+      <a class="chip" href="listings.html?category=Property">Property</a>
+      <a class="chip" href="listings.html?category=Jobs">Jobs</a>
+    </nav>
+    <p class="hero-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg>
+      Contact any seller directly on WhatsApp
+    </p>
+  </div>
+</section>
+
 <main class="wrap">
-  <section class="section"><div class="section-head"><h2>Explore categories</h2><a href="listings.html">View all</a></div><div class="category-grid">
-    <a href="listings.html?category=Products" class="category"><b>🛍️</b>Products</a><a href="listings.html?category=Jobs" class="category"><b>💼</b>Jobs</a><a href="listings.html?category=Careers" class="category"><b>🎓</b>Careers</a><a href="listings.html?category=Services" class="category"><b>🛠️</b>Services</a><a href="listings.html?category=Events" class="category"><b>🎉</b>Events</a><a href="listings.html?category=Businesses" class="category"><b>🏢</b>Businesses</a><a href="listings.html?category=Schools" class="category"><b>🏫</b>Schools</a><a href="listings.html?category=Organisations" class="category"><b>🤝</b>Organisations</a>
-  </div></section>
-  <section class="section"><div class="section-head"><h2>Latest opportunities</h2><a href="listings.html">Explore listings →</a></div><div id="home-listings" class="listing-grid"><p class="muted">Loading listings…</p></div></section>
-  <section class="join-panel"><div><h2>Have something to share?</h2><p>Create an account and reach people across Eswatini.</p></div><a class="button yellow" href="signin.html">Join EswaTrade</a></section>
+  <section class="section" aria-labelledby="cat-title">
+    <div class="section-head"><h2 id="cat-title">Shop by category</h2><a href="listings.html">See all</a></div>
+    <div id="category-grid" class="category-grid"></div>
+  </section>
+
+  <section class="section" aria-labelledby="new-title">
+    <div class="section-head"><h2 id="new-title">Newest listings</h2><a href="listings.html">Browse all</a></div>
+    <div id="home-listings" class="listing-grid" aria-live="polite"><p class="muted">Loading listings...</p></div>
+  </section>
+
+  <section class="section">
+    <div class="card profile-head">
+      <div>
+        <h2>Got something to sell?</h2>
+        <p>Post it free in under a minute. Buyers contact you on WhatsApp.</p>
+      </div>
+      <a class="button" href="profile.html#sell">Start selling</a>
+    </div>
+  </section>
 </main>
-<footer><a class="brand" href="index.html">ESWA<span>TRADE</span></a><p>Connecting emaSwati. Empowering opportunities.</p><small>Eswatini 🇸🇿 · Currency: E (Lilangeni) · © 2026 EswaTrade</small></footer>
+
+<footer class="wrap">
+  <a class="brand" href="index.html">Eswa<span>Trade</span></a>
+  <p>Connecting emaSwati buyers and sellers.</p>
+  <p><a href="safety.html">Safety tips</a> &middot; Prices in E (Lilangeni) &middot; &copy; 2026 EswaTrade</p>
+</footer>
+
+<nav class="bottom-nav" aria-label="Primary">
+  <a href="index.html" aria-current="page"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="listings.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Browse</a>
+  <a class="sell" href="profile.html#sell"><span class="fab"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Sell</a>
+  <a href="safety.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v4M12 16h.01"/></svg>Safety</a>
+  <a href="profile.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+</nav>
+
 <script type="module" src="app.js"></script>
-</body></html>
+</body>
+</html>

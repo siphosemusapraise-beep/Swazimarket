@@ -2,8 +2,9 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+
     match /listings/{listingId} {
-      // Public visitors can read only approved listings.
+      // Public visitors can read only approved listings; owners can also see their own pending ones.
       allow read: if resource.data.status == "approved"
                   || (signedIn() && resource.data.ownerId == request.auth.uid);
       // Signed-in users can create only their own pending listing.
@@ -14,10 +15,29 @@ service cloud.firestore {
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 100
         && request.resource.data.description is string
-        && request.resource.data.description.size() <= 2000;
+        && request.resource.data.description.size() <= 2000
+        && request.resource.data.condition in ["New", "Used", "Refurbished"]
+        && request.resource.data.negotiable is bool
+        && (request.resource.data.price == null
+            || (request.resource.data.price is int && request.resource.data.price >= 0 && request.resource.data.price <= 100000000))
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^268[0-9]{8}$');
       // Users cannot approve their own listings or change ownership.
       allow update, delete: if false;
     }
+
+    match /reports/{reportId} {
+      // Signed-in users can file a report; only admins (via console/server) can read them.
+      allow create: if signedIn()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == "open"
+        && request.resource.data.listingId is string
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() > 0
+        && request.resource.data.reason.size() <= 500;
+      allow read, update, delete: if false;
+    }
+
     match /users/{userId} {
       allow read, create, update: if signedIn() && request.auth.uid == userId;
       allow delete: if false;
